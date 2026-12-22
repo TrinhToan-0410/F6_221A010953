@@ -4,6 +4,26 @@ import 'package:f6_congviec/main.dart';
 
 void main() {
   setUp(() => themeModeNotifier.value = ThemeMode.light);
+  testWidgets('Hoàn tác xóa việc đã xong giữ cả việc vừa thêm', (t) async {
+    await t.pumpWidget(const MyApp());
+    await t.tap(find.byType(PopupMenuButton<String>));
+    await t.pumpAndSettle();
+    await t.tap(find.text('Xóa việc đã xong'));
+    await t.pumpAndSettle();
+    await t.tap(find.byTooltip('Thêm công việc'));
+    await t.pumpAndSettle();
+    await t.enterText(find.byType(TextFormField), 'Viec moi sau khi xoa');
+    await t.tap(find.text('Thêm'));
+    await t.pumpAndSettle();
+    await t.binding.handlePopRoute();
+    await t.pumpAndSettle();
+    await t.tap(find.text('HOÀN TÁC'));
+    await t.pumpAndSettle();
+    await t.tap(find.text('Thống kê'));
+    await t.pumpAndSettle();
+    expect(find.text('9 / 26 việc đã xong'), findsOneWidget);
+    expect(t.takeException(), isNull);
+  });
   testWidgets('Thống kê, đổi theme, xóa tất cả và hoàn tác', (t) async {
     await t.pumpWidget(const MyApp());
     await t.pumpAndSettle();

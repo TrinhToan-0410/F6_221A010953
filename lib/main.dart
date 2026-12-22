@@ -99,7 +99,7 @@ class _QuanLyCongViecPageState extends State<QuanLyCongViecPage> {
   bool _anViecDaXong = false;
 
   // Danh sách công việc mẫu
-  List<CongViec> _danhSach = List.generate(
+  final List<CongViec> _danhSach = List.generate(
     25,
     (i) => CongViec(
       tieuDe: 'Công việc ${i + 1}: Chuẩn bị báo cáo tiến độ tuần ${i + 1}',
@@ -171,8 +171,9 @@ class _QuanLyCongViecPageState extends State<QuanLyCongViecPage> {
         action: SnackBarAction(
           label: 'HOÀN TÁC',
           onPressed: () {
+            if (!mounted || _danhSach.contains(cv)) return;
             setState(() {
-              _danhSach.insert(viTri, cv);
+              _danhSach.insert(viTri.clamp(0, _danhSach.length), cv);
             });
           },
         ),
@@ -322,8 +323,13 @@ class _QuanLyCongViecPageState extends State<QuanLyCongViecPage> {
           action: SnackBarAction(
             label: 'HOÀN TÁC',
             onPressed: () {
+              if (!mounted) return;
               setState(() {
-                _danhSach.addAll(cu);
+                for (var i = 0; i < cu.length; i++) {
+                  if (!_danhSach.contains(cu[i])) {
+                    _danhSach.insert(i.clamp(0, _danhSach.length), cu[i]);
+                  }
+                }
               });
             },
           ),
@@ -352,8 +358,16 @@ class _QuanLyCongViecPageState extends State<QuanLyCongViecPage> {
         action: SnackBarAction(
           label: 'HOÀN TÁC',
           onPressed: () {
+            if (!mounted) return;
             setState(() {
-              _danhSach = cu;
+              for (final cv in daXong) {
+                if (!_danhSach.contains(cv)) {
+                  _danhSach.insert(
+                    cu.indexOf(cv).clamp(0, _danhSach.length),
+                    cv,
+                  );
+                }
+              }
             });
           },
         ),
@@ -574,7 +588,7 @@ class _QuanLyCongViecPageState extends State<QuanLyCongViecPage> {
                 CircleAvatar(radius: 28, child: Icon(Icons.person, size: 32)),
                 SizedBox(height: 12),
                 Text(
-                  'Nguyễn Văn A',
+                  'Trịnh Thanh Toàn',
                   style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16),
                 ),
                 Text(

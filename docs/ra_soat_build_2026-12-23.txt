@@ -1,0 +1,8 @@
+Analyzing f6_congviec...                                        
+No issues found! (ran in 14.9s)
+00:00 +0: loading C:/dev/LTDD/f6_congviec/test/functional_test.dart
+00:00 +0: C:/dev/LTDD/f6_congviec/test/functional_test.dart: Hoàn tác xóa việc đã xong giữ cả việc vừa thêm
+00:02 +1: C:/dev/LTDD/f6_congviec/test/functional_test.dart: Hoàn tác xóa việc đã xong giữ cả việc vừa thêm
+00:04 +2: C:/dev/LTDD/f6_congviec/test/functional_test.dart: Thống kê, đổi theme, xóa tất cả và hoàn tác
+00:05 +3: C:/dev/LTDD/f6_congviec/test/functional_test.dart: Thêm việc, kiểm tra tên trống và hủy hạn chót
+00:06 +4: All tests passed!
